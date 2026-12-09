@@ -70,8 +70,8 @@ const CommandPalette = () => {
         className="fixed top-0 left-0 h-[3px] z-[60] pointer-events-none"
         style={{
           width: `${progress * 100}%`,
-          background: "linear-gradient(90deg,#00d4ff,#7b2ff7,#f72585)",
-          boxShadow: "0 0 12px rgba(0,212,255,0.7)",
+          background: "linear-gradient(90deg,#dfe6ee,#9aa3ad,#7d858f)",
+          boxShadow: "0 0 12px rgba(223,230,238,0.7)",
         }}
       />
       <AnimatePresence>
@@ -89,7 +89,7 @@ const CommandPalette = () => {
               exit={{ y: -20, scale: 0.97 }}
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-lg rounded-2xl border border-accent/20 overflow-hidden"
-              style={{ background: "rgba(6,6,32,0.95)", boxShadow: "0 0 60px rgba(0,212,255,0.15)" }}
+              style={{ background: "rgba(8,8,9,0.95)", boxShadow: "0 0 60px rgba(223,230,238,0.15)" }}
             >
               <input
                 ref={inputRef}

@@ -53,9 +53,9 @@ const ParticleWaveCanvas = ({ height = "200px", className = "" }) => {
       >
         <Suspense fallback={null}>
           <ambientLight intensity={0.1} />
-          <WaveMesh color="#00d4ff" speed={0.8} amplitude={0.4} yOffset={0} />
-          <WaveMesh color="#7b2ff7" speed={0.6} amplitude={0.3} yOffset={-0.3} />
-          <WaveMesh color="#f72585" speed={1.0} amplitude={0.2} yOffset={-0.6} />
+          <WaveMesh color="#dfe6ee" speed={0.8} amplitude={0.4} yOffset={0} />
+          <WaveMesh color="#9aa3ad" speed={0.6} amplitude={0.3} yOffset={-0.3} />
+          <WaveMesh color="#7d858f" speed={1.0} amplitude={0.2} yOffset={-0.6} />
         </Suspense>
       </Canvas>
     </div>

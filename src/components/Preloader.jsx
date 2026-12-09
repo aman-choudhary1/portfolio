@@ -34,12 +34,12 @@ const Preloader = () => {
         <motion.div key="preloader" className="fixed inset-0 z-[100] pointer-events-none" exit={{ transition: { duration: 1 } }}>
           {/* two curtain halves */}
           <motion.div
-            className="absolute inset-x-0 top-0 h-1/2 bg-[#030014]"
+            className="absolute inset-x-0 top-0 h-1/2 bg-[#050505]"
             exit={{ y: "-100%" }}
             transition={{ duration: 0.9, ease }}
           />
           <motion.div
-            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#030014]"
+            className="absolute inset-x-0 bottom-0 h-1/2 bg-[#050505]"
             exit={{ y: "100%" }}
             transition={{ duration: 0.9, ease }}
           />
@@ -66,7 +66,7 @@ const Preloader = () => {
             <div className="mt-8 w-[min(70vw,420px)] h-px bg-white/10 relative overflow-hidden">
               <div
                 className="absolute inset-y-0 left-0"
-                style={{ width: `${count}%`, background: "linear-gradient(90deg,#00d4ff,#7b2ff7,#f72585)", boxShadow: "0 0 12px #00d4ff" }}
+                style={{ width: `${count}%`, background: "linear-gradient(90deg,#dfe6ee,#9aa3ad,#7d858f)", boxShadow: "0 0 12px #dfe6ee" }}
               />
             </div>
             <div className="mt-4 w-[min(70vw,420px)] flex justify-between font-mono text-[11px] uppercase tracking-[0.3em] text-white/40">

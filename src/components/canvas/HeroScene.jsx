@@ -96,8 +96,8 @@ const MorphingSphere = ({ amplitude = 0 }) => {
       <mesh ref={coreRef}>
         <sphereGeometry args={[0.6, 32, 32]} />
         <meshStandardMaterial
-          color="#00d4ff"
-          emissive="#00d4ff"
+          color="#dfe6ee"
+          emissive="#dfe6ee"
           emissiveIntensity={0.8}
           transparent
           opacity={0.15}
@@ -108,8 +108,8 @@ const MorphingSphere = ({ amplitude = 0 }) => {
       <mesh ref={meshRef}>
         <icosahedronGeometry args={[1.5, 4]} />
         <meshStandardMaterial
-          color="#00d4ff"
-          emissive="#00d4ff"
+          color="#dfe6ee"
+          emissive="#dfe6ee"
           emissiveIntensity={0.5}
           wireframe
           transparent
@@ -121,8 +121,8 @@ const MorphingSphere = ({ amplitude = 0 }) => {
       <mesh ref={outerRef}>
         <icosahedronGeometry args={[1.8, 2]} />
         <meshStandardMaterial
-          color="#7b2ff7"
-          emissive="#7b2ff7"
+          color="#9aa3ad"
+          emissive="#9aa3ad"
           emissiveIntensity={0.3}
           wireframe
           transparent
@@ -169,8 +169,8 @@ const VoiceRings = ({ amplitude = 0 }) => {
         >
           <torusGeometry args={[2.2 + i * 0.5, 0.008, 8, 128]} />
           <meshStandardMaterial
-            color="#00d4ff"
-            emissive="#00d4ff"
+            color="#dfe6ee"
+            emissive="#dfe6ee"
             emissiveIntensity={0.3}
             transparent
             opacity={0.08}
@@ -241,7 +241,7 @@ const SpeechParticles = ({ amplitude = 0 }) => {
         />
       </bufferGeometry>
       <pointsMaterial
-        color="#00d4ff"
+        color="#dfe6ee"
         size={0.025}
         transparent
         opacity={0.3}
@@ -263,10 +263,10 @@ const GalaxyParticles = () => {
     const colors = new Float32Array(count * 3);
 
     const palette = [
-      new THREE.Color("#00d4ff"),
-      new THREE.Color("#7b2ff7"),
-      new THREE.Color("#f72585"),
-      new THREE.Color("#00ffaa"),
+      new THREE.Color("#dfe6ee"),
+      new THREE.Color("#9aa3ad"),
+      new THREE.Color("#7d858f"),
+      new THREE.Color("#bfc8d2"),
       new THREE.Color("#4dc9f6"),
     ];
 
@@ -412,10 +412,10 @@ const HeroScene = ({ amplitude = 0 }) => {
   return (
     <group>
       <ambientLight intensity={0.15} />
-      <pointLight position={[5, 5, 5]}   color="#00d4ff" intensity={1.5} distance={20} />
-      <pointLight position={[-5, -5, 5]} color="#7b2ff7" intensity={1.2} distance={20} />
-      <pointLight position={[0, 5, -5]}  color="#f72585" intensity={0.8} distance={20} />
-      <pointLight position={[3, -3, -3]} color="#00ffaa" intensity={0.5} distance={15} />
+      <pointLight position={[5, 5, 5]}   color="#dfe6ee" intensity={1.5} distance={20} />
+      <pointLight position={[-5, -5, 5]} color="#9aa3ad" intensity={1.2} distance={20} />
+      <pointLight position={[0, 5, -5]}  color="#7d858f" intensity={0.8} distance={20} />
+      <pointLight position={[3, -3, -3]} color="#bfc8d2" intensity={0.5} distance={15} />
 
       <CameraRig />
       <group position={anchor} scale={s}>

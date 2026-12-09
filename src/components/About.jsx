@@ -1,71 +1,96 @@
-import React from "react";
-import Tilt from "react-parallax-tilt";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services } from "../constants";
+import { services, socialLinks } from "../constants";
 import { SectionWrapper } from "../hoc";
-import { fadeIn, textVariant } from "../utils/motion";
+import { fadeIn } from "../utils/motion";
+import { ScrambleText, RevealLines, HoloCard } from "./ui";
 
-const ServiceCard = ({ index, title, icon, description }) => (
-  <Tilt
-    tiltMaxAngleX={12}
-    tiltMaxAngleY={12}
-    className="xs:w-[250px] w-full"
-  >
-    <motion.div
-      variants={fadeIn("right", "spring", 0.5 * index, 0.75)}
-      className="w-full green-pink-gradient p-[1px] rounded-[20px] shadow-card"
-    >
-      <div className="bg-[#0a0a2e] rounded-[20px] py-6 px-6 min-h-[240px] flex flex-col justify-start items-center relative overflow-hidden">
-        {/* Grid overlay */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: "linear-gradient(rgba(0,212,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.3) 1px, transparent 1px)",
-          backgroundSize: "24px 24px",
-        }} />
+/* Live time in Bhilai, ticking on the ID card */
+const useIST = () => {
+  const fmt = () => new Date().toLocaleTimeString("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false });
+  const [t, setT] = useState(fmt);
+  useEffect(() => { const id = setInterval(() => setT(fmt()), 1000); return () => clearInterval(id); }, []);
+  return t;
+};
 
-        <img src={icon} alt={title} className="w-16 h-16 object-contain relative z-10" />
-        <h3 className="text-white text-[17px] font-bold text-center mt-3 font-display relative z-10">
-          {title}
-        </h3>
-        <p className="text-secondary/50 text-[12px] text-center mt-2 leading-relaxed relative z-10">
-          {description}
-        </p>
-      </div>
-    </motion.div>
-  </Tilt>
-);
-
-const About = () => {
+const IdCard = () => {
+  const time = useIST();
   return (
-    <>
-      <motion.div variants={textVariant()}>
-        <p className={styles.sectionSubText}>Introduction</p>
-        <h2 className={styles.sectionHeadText}>
-          Overview<span className="text-accent">.</span>
-        </h2>
-      </motion.div>
-
-      <motion.p
-        variants={fadeIn("", "", 0.1, 1)}
-        className="mt-4 text-secondary/70 text-[15px] max-w-3xl leading-[28px]"
-      >
-        Full Stack Developer with 1.8+ years of experience building scalable
-        frontend and backend systems using Node.js, Express.js, React.js, and
-        PostgreSQL. Currently developing production-grade government platforms at
-        IIT Bhilai used by thousands of users statewide. Skilled in REST API
-        development, frontend dashboards, and database optimization. Actively
-        expanding expertise in Artificial Intelligence, NLP, and Generative AI.
-      </motion.p>
-
-      {/* Service Cards */}
-      <div className="mt-16 flex flex-wrap gap-8 justify-center">
-        {services.map((service, index) => (
-          <ServiceCard key={service.title} index={index} {...service} />
-        ))}
+    <HoloCard className="w-full max-w-[400px] min-h-[560px] rounded-[26px] border border-white/[0.12] bg-gradient-to-br from-white/[0.08] via-white/[0.02] to-white/[0.05] backdrop-blur-xl p-7 flex flex-col overflow-hidden">
+      <div className="flex items-center justify-between font-heromono text-[10px] uppercase tracking-[0.25em] text-white/50">
+        <span>Dev · ID</span>
+        <span className="flex items-center gap-2"><span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Online</span>
       </div>
-    </>
+
+      {/* chip */}
+      <div className="mt-7 mb-10 w-14 h-11 rounded-md bg-gradient-to-br from-[#e9e4d6] via-[#a9a397] to-[#6d685f] grid grid-cols-3 gap-[2px] p-[5px] opacity-90" style={{ transform: "translateZ(30px)" }}>
+        {Array.from({ length: 6 }).map((_, i) => <span key={i} className="rounded-[2px] bg-black/25" />)}
+      </div>
+
+      <div className="mt-auto" style={{ transform: "translateZ(40px)" }}>
+        <p className="font-heromono text-[10px] uppercase tracking-[0.25em] text-white/45">Name</p>
+        <p className="font-display font-semibold text-[30px] leading-tight tracking-[-0.02em] text-white">Aman Choudhary</p>
+        <p className="mt-1 font-heromono text-[12px] text-white/60">Full Stack Developer</p>
+
+        <div className="mt-6 grid grid-cols-2 gap-y-3 font-heromono text-[10px] uppercase tracking-[0.18em]">
+          <span className="text-white/40">Base</span><span className="text-white/80 text-right">Bhilai, IN</span>
+          <span className="text-white/40">Local time</span><span className="text-white/80 text-right tabular-nums">{time}</span>
+          <span className="text-white/40">Experience</span><span className="text-white/80 text-right">1.8+ yrs</span>
+          <span className="text-white/40">Status</span><span className="text-emerald-300/90 text-right">Open to work</span>
+        </div>
+
+        {/* barcode */}
+        <div className="mt-6 flex items-end gap-[2px] h-8 opacity-70">
+          {Array.from({ length: 44 }).map((_, i) => (
+            <span key={i} className="bg-white" style={{ width: (i * 7) % 3 === 0 ? 3 : 1, height: `${55 + ((i * 37) % 45)}%` }} />
+          ))}
+        </div>
+        <p className="mt-2 font-heromono text-[9px] tracking-[0.3em] text-white/35">{socialLinks.github.replace("https://", "")}</p>
+      </div>
+    </HoloCard>
   );
 };
+
+const About = () => (
+  <>
+    <div className="grid lg:grid-cols-[1.25fr_1fr] gap-14 items-center">
+      <div>
+        <ScrambleText text="01 / Introduction" className={styles.sectionSubText} />
+        <RevealLines
+          lines={["Engineer by trade,", <span key="b" className="text-white/40">builder by habit.</span>]}
+          lineClass={styles.sectionHeadText}
+        />
+        <motion.p variants={fadeIn("", "", 0.2, 1)} className="mt-8 text-white/60 text-[16px] sm:text-[17px] max-w-[600px] leading-[30px]">
+          Full stack developer with 1.8+ years building scalable systems in Node.js, Express, React and PostgreSQL.
+          At IIT Bhilai I build government platforms used across the state: APIs, dashboards, and the
+          databases underneath them. Lately I&apos;m going deep on NLP and generative AI.
+        </motion.p>
+      </div>
+      <motion.div variants={fadeIn("left", "spring", 0.2, 1)} className="flex justify-center lg:justify-end">
+        <IdCard />
+      </motion.div>
+    </div>
+
+    {/* what I do: rows, not cards */}
+    <div className="mt-24 border-t border-white/[0.08]">
+      {services.map((s, i) => (
+        <motion.div
+          key={s.title}
+          variants={fadeIn("up", "tween", 0.08 * i, 0.6)}
+          className="svc-row group grid grid-cols-[48px_1fr_auto] sm:grid-cols-[80px_1.2fr_1fr_auto] items-center gap-4 py-7 border-b border-white/[0.08] px-2"
+        >
+          <span className="relative font-heromono text-[12px] text-white/40">{String(i + 1).padStart(2, "0")}</span>
+          <h3 className="svc-title relative font-display font-medium text-[22px] sm:text-[34px] tracking-[-0.02em] text-[#F4F3F0]">{s.title}</h3>
+          <p className="relative hidden sm:block text-white/50 text-[14px]">{s.description}</p>
+          <svg viewBox="0 0 24 24" className="svc-arrow relative w-6 h-6 text-white" fill="none" stroke="currentColor" strokeWidth="1.6">
+            <path d="M7 17L17 7M9 7h8v8" />
+          </svg>
+        </motion.div>
+      ))}
+    </div>
+  </>
+);
 
 export default SectionWrapper(About, "about");

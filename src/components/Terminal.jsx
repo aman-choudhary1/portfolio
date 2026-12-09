@@ -44,6 +44,15 @@ const Terminal = () => {
     if (open) setTimeout(() => inputRef.current?.focus(), 100);
   }, [open]);
 
+  /* stay out of the hero so the face coin is never covered */
+  const [pastHero, setPastHero] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setPastHero(window.scrollY > window.innerHeight * 0.6);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
   }, [lines]);
@@ -85,7 +94,11 @@ const Terminal = () => {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-[55]">
+    <div
+      className={`fixed bottom-5 right-5 z-[55] transition-all duration-500 ${
+        pastHero || open ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6 pointer-events-none"
+      }`}
+    >
       <AnimatePresence>
         {open && (
           <motion.div
@@ -93,12 +106,12 @@ const Terminal = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
             className="mb-3 w-[min(92vw,420px)] rounded-2xl overflow-hidden border border-accent/20 backdrop-blur-xl"
-            style={{ background: "rgba(3,0,20,0.88)", boxShadow: "0 20px 80px rgba(0,212,255,0.18)" }}
+            style={{ background: "rgba(5,5,5,0.88)", boxShadow: "0 20px 80px rgba(223,230,238,0.18)" }}
           >
             <div className="flex items-center gap-2 px-4 py-2.5 border-b border-white/[0.06]">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#f72585]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#7d858f]" />
               <span className="w-2.5 h-2.5 rounded-full bg-[#ffbd2e]" />
-              <span className="w-2.5 h-2.5 rounded-full bg-[#00ffaa]" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[#bfc8d2]" />
               <span className="ml-2 text-[11px] font-mono text-white/40">aman@portfolio ~ </span>
               <button onClick={() => setOpen(false)} className="ml-auto text-white/40 hover:text-white text-sm">✕</button>
             </div>
@@ -137,7 +150,7 @@ const Terminal = () => {
         onClick={() => setOpen((o) => !o)}
         aria-label="Toggle terminal"
         className="ml-auto flex items-center gap-2 h-12 px-4 rounded-full border border-accent/40 text-accent font-mono text-[12px]
-                   bg-[#030014]/80 backdrop-blur-md hover:shadow-[0_0_30px_rgba(0,212,255,0.4)] transition-all duration-500"
+                   bg-[#050505]/80 backdrop-blur-md hover:shadow-[0_0_30px_rgba(223,230,238,0.4)] transition-all duration-500"
       >
         <span className="text-base">&gt;_</span> Ask Aman
       </button>

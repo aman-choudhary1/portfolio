@@ -98,11 +98,11 @@ const SubtitleDisplay = ({ text, isSpeaking, hasStarted }) => {
           style={{
             color:
               i < activeWord
-                ? "rgba(0,212,255,0.7)"
+                ? "rgba(223,230,238,0.7)"
                 : i === activeWord
                 ? "#ffffff"
                 : "rgba(255,255,255,0.3)",
-            textShadow: i === activeWord ? "0 0 18px rgba(0,212,255,1)" : "none",
+            textShadow: i === activeWord ? "0 0 18px rgba(223,230,238,1)" : "none",
             fontWeight: i === activeWord ? 700 : 400,
             transform: i === activeWord ? "scale(1.08)" : "scale(1)",
           }}
@@ -122,9 +122,9 @@ const PlayButton = ({ onClick }) => (
     whileTap={{ scale: 0.94 }}
     className="relative flex items-center justify-center w-14 h-14 rounded-full cursor-pointer"
     style={{
-      background: "linear-gradient(135deg, #00d4ff22, #7b2ff722)",
-      border: "1.5px solid rgba(0,212,255,0.4)",
-      boxShadow: "0 0 24px rgba(0,212,255,0.25), inset 0 0 12px rgba(0,212,255,0.08)",
+      background: "linear-gradient(135deg, #dfe6ee22, #9aa3ad22)",
+      border: "1.5px solid rgba(223,230,238,0.4)",
+      boxShadow: "0 0 24px rgba(223,230,238,0.25), inset 0 0 12px rgba(223,230,238,0.08)",
     }}
   >
     {/* Ripple rings */}
@@ -215,10 +215,10 @@ const SpeechIntro = ({ onAmplitudeChange, replayKey = 0 }) => {
               className="relative rounded-2xl overflow-hidden border border-white/[0.07] p-5"
               style={{
                 background:
-                  "linear-gradient(135deg, rgba(3,0,20,0.94) 0%, rgba(10,10,40,0.96) 100%)",
+                  "linear-gradient(135deg, rgba(5,5,5,0.94) 0%, rgba(12,12,13,0.96) 100%)",
                 backdropFilter: "blur(28px)",
                 boxShadow:
-                  "0 0 0 1px rgba(0,212,255,0.1), 0 28px 64px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.04)",
+                  "0 0 0 1px rgba(223,230,238,0.1), 0 28px 64px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.04)",
               }}
             >
               {/* Top glowing border — sweeps when speaking */}
@@ -227,8 +227,8 @@ const SpeechIntro = ({ onAmplitudeChange, replayKey = 0 }) => {
                 style={{
                   backgroundSize: "200% auto",
                   background: isSpeaking
-                    ? "linear-gradient(90deg, transparent 0%, #00d4ff 30%, #7b2ff7 60%, #f72585 80%, transparent 100%)"
-                    : "linear-gradient(90deg, transparent 20%, rgba(0,212,255,0.4) 50%, transparent 80%)",
+                    ? "linear-gradient(90deg, transparent 0%, #dfe6ee 30%, #9aa3ad 60%, #7d858f 80%, transparent 100%)"
+                    : "linear-gradient(90deg, transparent 20%, rgba(223,230,238,0.4) 50%, transparent 80%)",
                   animation: isSpeaking ? "border-sweep 1.8s linear infinite" : "none",
                 }}
               />
@@ -241,8 +241,8 @@ const SpeechIntro = ({ onAmplitudeChange, replayKey = 0 }) => {
                     <div
                       className="w-2.5 h-2.5 rounded-full"
                       style={{
-                        background: isSpeaking ? "#00d4ff" : hasStarted ? "#7b2ff7" : "#334",
-                        boxShadow: isSpeaking ? "0 0 10px #00d4ff" : "none",
+                        background: isSpeaking ? "#dfe6ee" : hasStarted ? "#9aa3ad" : "#334",
+                        boxShadow: isSpeaking ? "0 0 10px #dfe6ee" : "none",
                         animation: isSpeaking ? "ping-glow 1s ease-out infinite" : "none",
                       }}
                     />
@@ -259,7 +259,7 @@ const SpeechIntro = ({ onAmplitudeChange, replayKey = 0 }) => {
                     </p>
                     <p className="text-[13px] font-semibold leading-tight"
                       style={{
-                        color: isSpeaking ? "#00d4ff" : hasStarted ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.5)",
+                        color: isSpeaking ? "#dfe6ee" : hasStarted ? "rgba(255,255,255,0.7)" : "rgba(255,255,255,0.5)",
                       }}>
                       {isSpeaking
                         ? "Aman is speaking…"

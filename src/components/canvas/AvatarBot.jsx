@@ -3,9 +3,9 @@ import { useFrame } from "@react-three/fiber";
 import { RoundedBox, Float } from "@react-three/drei";
 import * as THREE from "three";
 
-const CYAN = "#00d4ff";
-const PURPLE = "#7b2ff7";
-const PINK = "#f72585";
+const CYAN = "#dfe6ee";
+const PURPLE = "#9aa3ad";
+const PINK = "#7d858f";
 const MOUTH_BARS = 9;
 
 /* radial-gradient texture for an additive glow behind the avatar */
@@ -15,8 +15,8 @@ const GLOW_TEX = (() => {
   c.width = c.height = 256;
   const g = c.getContext("2d");
   const grd = g.createRadialGradient(128, 128, 0, 128, 128, 128);
-  grd.addColorStop(0, "rgba(123,47,247,0.55)");
-  grd.addColorStop(0.35, "rgba(0,212,255,0.18)");
+  grd.addColorStop(0, "rgba(154,163,173,0.55)");
+  grd.addColorStop(0.35, "rgba(223,230,238,0.18)");
   grd.addColorStop(1, "rgba(0,0,0,0)");
   g.fillStyle = grd;
   g.fillRect(0, 0, 256, 256);

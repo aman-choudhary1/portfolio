@@ -20,7 +20,7 @@ const Stars = (props) => {
       <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
         <PointMaterial
           transparent
-          color="#00d4ff"
+          color="#dfe6ee"
           size={0.002}
           sizeAttenuation={true}
           depthWrite={false}
@@ -47,7 +47,7 @@ const Stars2 = (props) => {
       <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
         <PointMaterial
           transparent
-          color="#7b2ff7"
+          color="#9aa3ad"
           size={0.0015}
           sizeAttenuation={true}
           depthWrite={false}
@@ -74,7 +74,7 @@ const Stars3 = (props) => {
       <Points ref={ref} positions={sphere} stride={3} frustumCulled {...props}>
         <PointMaterial
           transparent
-          color="#f72585"
+          color="#7d858f"
           size={0.001}
           sizeAttenuation={true}
           depthWrite={false}

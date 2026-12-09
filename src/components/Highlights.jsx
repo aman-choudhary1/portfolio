@@ -92,17 +92,6 @@ const Highlights = () => (
       </SpotCard>
     </div>
 
-    {/* Marquee */}
-    <div className="marquee mt-12 -mx-6 sm:-mx-16">
-      <div className="marquee-track">
-        {[...technologies, ...technologies].map((t, i) => (
-          <span key={i} className="flex items-center gap-3 mx-8 text-white/30 font-display font-bold text-[28px] whitespace-nowrap">
-            <img src={t.icon} alt="" className="w-7 h-7 object-contain opacity-60" />
-            {t.name}
-          </span>
-        ))}
-      </div>
-    </div>
   </section>
 );
 

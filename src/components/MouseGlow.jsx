@@ -25,7 +25,7 @@ const MouseGlow = () => {
           left: position.x - 150,
           top: position.y - 150,
           background:
-            "radial-gradient(circle, rgba(0,212,255,0.06) 0%, rgba(123,47,247,0.03) 40%, transparent 70%)",
+            "radial-gradient(circle, rgba(223,230,238,0.06) 0%, rgba(154,163,173,0.03) 40%, transparent 70%)",
         }}
       />
       {/* Small cursor dot */}
@@ -34,8 +34,8 @@ const MouseGlow = () => {
         style={{
           left: position.x - 6,
           top: position.y - 6,
-          background: "rgba(0,212,255,0.6)",
-          boxShadow: "0 0 12px rgba(0,212,255,0.5), 0 0 24px rgba(0,212,255,0.2)",
+          background: "rgba(223,230,238,0.6)",
+          boxShadow: "0 0 12px rgba(223,230,238,0.5), 0 0 24px rgba(223,230,238,0.2)",
         }}
       />
       {/* Trail dots */}
@@ -48,8 +48,8 @@ const MouseGlow = () => {
             top: point.y - 2,
             width: 4 - (i * 0.3),
             height: 4 - (i * 0.3),
-            background: `rgba(0,212,255,${0.15 + (i / trail.length) * 0.2})`,
-            boxShadow: `0 0 ${4 + i}px rgba(0,212,255,${0.1 + (i / trail.length) * 0.15})`,
+            background: `rgba(223,230,238,${0.15 + (i / trail.length) * 0.2})`,
+            boxShadow: `0 0 ${4 + i}px rgba(223,230,238,${0.1 + (i / trail.length) * 0.15})`,
           }}
         />
       ))}

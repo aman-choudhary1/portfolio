@@ -14,6 +14,8 @@ import {
 import FuturisticCursor from './components/FuturisticCursor';
 import GlobalSceneCanvas from './components/canvas/GlobalScene';
 import Highlights from './components/Highlights';
+import Statement from './components/Statement';
+import WordTunnel from './components/WordTunnel';
 import Terminal from './components/Terminal';
 import Preloader from './components/Preloader';
 import useSmoothScroll from './utils/useSmoothScroll';
@@ -29,9 +31,10 @@ const App = () => {
 
   return (
     <BrowserRouter>
-      <div className='relative z-0 bg-primary'>
+      <div className='relative z-0 bg-primary overflow-x-clip'>
         {/* Futuristic cursor (CSS + Canvas, no WebGL) */}
         <FuturisticCursor />
+        <div className="grain" aria-hidden="true" />
 
         {/* Scroll-driven 3D computer */}
         <GlobalSceneCanvas />
@@ -43,10 +46,12 @@ const App = () => {
         {/* Navigation */}
         <Navbar />
 
-        {/* Hero — Canvas #2: HeroScene */}
+        {/* Liquid hero */}
         <Hero />
 
-        <SectionDivider />
+        {/* Statement: scroll-drawn ribbon + words lighting up */}
+        <Statement />
+
         <About />
 
         <Highlights />
@@ -62,7 +67,10 @@ const App = () => {
         <SectionDivider />
         <Works />
 
-        {/* Contact — Canvas #4: Earth */}
+        {/* Finale: words fly toward you */}
+        <WordTunnel />
+
+        {/* Contact: liquid pool */}
         <div className='relative z-0'>
           <Contact />
         </div>
