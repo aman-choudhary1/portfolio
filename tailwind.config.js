@@ -5,21 +5,21 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: "#030014",
-        secondary: "#a8b2d1",
-        tertiary: "#0a0a2e",
-        accent: "#00d4ff",
-        "accent-purple": "#7b2ff7",
-        "accent-pink": "#f72585",
-        "black-100": "#0d0d2b",
-        "black-200": "#060620",
-        "white-100": "#e6f1ff",
+        primary: "#050505",
+        secondary: "#a1a1aa",
+        tertiary: "#0b0b0c",
+        accent: "#dfe6ee",
+        "accent-purple": "#9aa3ad",
+        "accent-pink": "#7d858f",
+        "black-100": "#0d0d0e",
+        "black-200": "#080808",
+        "white-100": "#f4f3f0",
       },
       boxShadow: {
-        card: "0px 35px 120px -15px rgba(0, 212, 255, 0.15)",
-        glow: "0 0 20px rgba(0, 212, 255, 0.3)",
-        "glow-purple": "0 0 20px rgba(123, 47, 247, 0.3)",
-        "glow-pink": "0 0 20px rgba(247, 37, 133, 0.3)",
+        card: "0px 35px 120px -15px rgba(223,230,238, 0.15)",
+        glow: "0 0 20px rgba(223,230,238, 0.3)",
+        "glow-purple": "0 0 20px rgba(154,163,173, 0.3)",
+        "glow-pink": "0 0 20px rgba(125,133,143, 0.3)",
       },
       screens: {
         xs: "450px",
@@ -41,8 +41,8 @@ module.exports = {
           "50%": { transform: "translateY(-20px)" },
         },
         "pulse-glow": {
-          "0%, 100%": { boxShadow: "0 0 20px rgba(0, 212, 255, 0.2)" },
-          "50%": { boxShadow: "0 0 40px rgba(0, 212, 255, 0.5)" },
+          "0%, 100%": { boxShadow: "0 0 20px rgba(223,230,238, 0.2)" },
+          "50%": { boxShadow: "0 0 40px rgba(223,230,238, 0.5)" },
         },
         "gradient-shift": {
           "0%": { backgroundPosition: "0% 50%" },
@@ -57,6 +57,7 @@ module.exports = {
       fontFamily: {
         sans: ["'Inter'", "sans-serif"],
         display: ["'Space Grotesk'", "sans-serif"],
+        heromono: ["'JetBrains Mono'", "ui-monospace", "monospace"],
       },
     },
   },

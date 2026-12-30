@@ -13,11 +13,11 @@ const NeuralNetwork = () => {
     const connectionPoints = [];
     
     const layers = [
-      { count: 4, x: -3, color: "#00d4ff" },
+      { count: 4, x: -3, color: "#dfe6ee" },
       { count: 6, x: -1, color: "#4dc9f6" },
-      { count: 8, x: 1, color: "#7b2ff7" },
-      { count: 6, x: 3, color: "#f72585" },
-      { count: 4, x: 5, color: "#00ffaa" },
+      { count: 8, x: 1, color: "#9aa3ad" },
+      { count: 6, x: 3, color: "#7d858f" },
+      { count: 4, x: 5, color: "#bfc8d2" },
     ];
 
     layers.forEach((layer, layerIndex) => {
@@ -81,7 +81,7 @@ const NeuralNetwork = () => {
           />
         </bufferGeometry>
         <pointsMaterial
-          color="#00d4ff"
+          color="#dfe6ee"
           size={0.03}
           transparent
           opacity={0.3}
@@ -173,7 +173,7 @@ const DataPulses = () => {
         />
       </bufferGeometry>
       <pointsMaterial
-        color="#00d4ff"
+        color="#dfe6ee"
         size={0.08}
         transparent
         opacity={0.8}
@@ -196,8 +196,8 @@ const NeuralNetworkCanvas = () => {
       >
         <Suspense fallback={null}>
           <ambientLight intensity={0.1} />
-          <pointLight position={[3, 3, 3]} color="#00d4ff" intensity={0.8} />
-          <pointLight position={[-3, -3, 3]} color="#7b2ff7" intensity={0.6} />
+          <pointLight position={[3, 3, 3]} color="#dfe6ee" intensity={0.8} />
+          <pointLight position={[-3, -3, 3]} color="#9aa3ad" intensity={0.6} />
           <NeuralNetwork />
           <DataPulses />
         </Suspense>

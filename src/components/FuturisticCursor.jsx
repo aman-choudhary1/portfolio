@@ -60,13 +60,13 @@ const FuturisticCursor = () => {
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * p.life, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 212, 255, ${p.life * 0.4})`;
+        ctx.fillStyle = `rgba(223,230,238, ${p.life * 0.4})`;
         ctx.fill();
 
         // Glow
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size * p.life * 2.5, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 212, 255, ${p.life * 0.08})`;
+        ctx.fillStyle = `rgba(223,230,238, ${p.life * 0.08})`;
         ctx.fill();
 
         return true;
@@ -123,43 +123,43 @@ const FuturisticCursor = () => {
       {/* Trail canvas */}
       <canvas
         ref={trailCanvasRef}
-        className="fixed inset-0 pointer-events-none"
+        className="fx-cursor fixed inset-0 pointer-events-none"
         style={{ zIndex: 9998 }}
       />
 
       {/* Outer ring */}
       <div
         ref={ringRef}
-        className="fixed pointer-events-none"
+        className="fx-cursor fixed pointer-events-none"
         style={{
           zIndex: 9999,
           width: "36px",
           height: "36px",
           marginLeft: "-18px",
           marginTop: "-18px",
-          border: `1.5px solid ${isHovering ? "#00d4ff" : "rgba(0, 212, 255, 0.4)"}`,
+          border: `1.5px solid ${isHovering ? "#dfe6ee" : "rgba(223,230,238, 0.4)"}`,
           borderRadius: "50%",
           transition: "transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease",
           boxShadow: isHovering
-            ? "0 0 15px rgba(0, 212, 255, 0.4), inset 0 0 15px rgba(0, 212, 255, 0.1)"
-            : "0 0 8px rgba(0, 212, 255, 0.15)",
-          background: isHovering ? "rgba(0, 212, 255, 0.05)" : "transparent",
+            ? "0 0 15px rgba(223,230,238, 0.4), inset 0 0 15px rgba(223,230,238, 0.1)"
+            : "0 0 8px rgba(223,230,238, 0.15)",
+          background: isHovering ? "rgba(223,230,238, 0.05)" : "transparent",
         }}
       />
 
       {/* Inner dot */}
       <div
         ref={cursorRef}
-        className="fixed pointer-events-none"
+        className="fx-cursor fixed pointer-events-none"
         style={{
           zIndex: 10000,
           width: isClicking ? "4px" : "6px",
           height: isClicking ? "4px" : "6px",
           marginLeft: isClicking ? "-2px" : "-3px",
           marginTop: isClicking ? "-2px" : "-3px",
-          backgroundColor: "#00d4ff",
+          backgroundColor: "#dfe6ee",
           borderRadius: "50%",
-          boxShadow: "0 0 10px rgba(0, 212, 255, 0.8), 0 0 20px rgba(0, 212, 255, 0.4)",
+          boxShadow: "0 0 10px rgba(223,230,238, 0.8), 0 0 20px rgba(223,230,238, 0.4)",
           transition: "width 0.15s, height 0.15s, margin 0.15s",
         }}
       />

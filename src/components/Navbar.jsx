@@ -22,7 +22,7 @@ const Navbar = () => {
     <nav
       className={`${styles.paddingX} w-full flex items-center py-4 fixed top-0 z-20 transition-all duration-500
         ${scrolled
-          ? "bg-[#030014]/80 backdrop-blur-xl border-b border-white/[0.04] shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
+          ? "bg-[#050505]/80 backdrop-blur-xl border-b border-white/[0.04] shadow-[0_4px_30px_rgba(0,0,0,0.3)]"
           : "bg-transparent"
         }`}
     >
@@ -75,7 +75,7 @@ const Navbar = () => {
               rel="noreferrer"
               className="px-4 py-2 text-[12px] font-mono uppercase tracking-[0.1em] rounded-lg
                          bg-accent/10 border border-accent/20 text-accent
-                         hover:bg-accent/20 hover:border-accent/40 hover:shadow-[0_0_15px_rgba(0,212,255,0.15)]
+                         hover:bg-accent/20 hover:border-accent/40 hover:shadow-[0_0_15px_rgba(223,230,238,0.15)]
                          transition-all duration-300"
             >
               Resume
@@ -87,7 +87,7 @@ const Navbar = () => {
         <div className="sm:hidden flex items-center">
           <button
             onClick={() => setToggle(!toggle)}
-            className="w-9 h-9 rounded-lg bg-[#0c0c2e]/80 border border-white/[0.06] flex flex-col items-center justify-center gap-1.5
+            className="w-9 h-9 rounded-lg bg-[#0c0c0d]/80 border border-white/[0.06] flex flex-col items-center justify-center gap-1.5
                        hover:border-accent/30 transition-all duration-300"
           >
             <span className={`w-4 h-[1.5px] bg-accent transition-all duration-300 ${toggle ? "rotate-45 translate-y-[4.5px]" : ""}`} />
@@ -99,7 +99,7 @@ const Navbar = () => {
         {/* Mobile Menu */}
         <div
           className={`${!toggle ? "hidden" : "flex"} absolute top-16 right-4 mx-4 my-2 min-w-[200px] z-30
-                      bg-[#0a0a2e]/95 backdrop-blur-xl border border-white/[0.06] rounded-xl p-5 flex-col gap-3
+                      bg-[#0b0b0c]/95 backdrop-blur-xl border border-white/[0.06] rounded-xl p-5 flex-col gap-3
                       shadow-[0_8px_32px_rgba(0,0,0,0.5)]`}
         >
           {navLinks.map((nav) => (

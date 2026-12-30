@@ -7,12 +7,12 @@ const FloatingElements = () => {
   const groupRef = useRef();
   
   const shapes = useMemo(() => [
-    { type: "torus", position: [-6, 2, -5], color: "#00d4ff", scale: 0.4, speed: 0.3 },
-    { type: "octahedron", position: [7, -1, -4], color: "#7b2ff7", scale: 0.35, speed: 0.25 },
-    { type: "tetrahedron", position: [-5, -3, -6], color: "#f72585", scale: 0.3, speed: 0.35 },
-    { type: "dodecahedron", position: [6, 3, -5], color: "#00ffaa", scale: 0.28, speed: 0.2 },
+    { type: "torus", position: [-6, 2, -5], color: "#dfe6ee", scale: 0.4, speed: 0.3 },
+    { type: "octahedron", position: [7, -1, -4], color: "#9aa3ad", scale: 0.35, speed: 0.25 },
+    { type: "tetrahedron", position: [-5, -3, -6], color: "#7d858f", scale: 0.3, speed: 0.35 },
+    { type: "dodecahedron", position: [6, 3, -5], color: "#bfc8d2", scale: 0.28, speed: 0.2 },
     { type: "icosahedron", position: [-3, 4, -7], color: "#4dc9f6", scale: 0.32, speed: 0.28 },
-    { type: "torusKnot", position: [4, -4, -6], color: "#00d4ff", scale: 0.25, speed: 0.22 },
+    { type: "torusKnot", position: [4, -4, -6], color: "#dfe6ee", scale: 0.25, speed: 0.22 },
   ], []);
 
   useFrame((state) => {

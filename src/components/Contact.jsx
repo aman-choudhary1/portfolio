@@ -3,10 +3,11 @@ import { motion } from "framer-motion";
 import emailjs from "@emailjs/browser";
 
 import { styles } from "../styles";
-import { EarthCanvas } from "./canvas";
+import LiquidHero from "./canvas/LiquidHero";
 import { SectionWrapper } from "../hoc";
 import { slideIn, fadeIn } from "../utils/motion";
 import { socialLinks } from "../constants";
+import { ScrambleText } from "./ui";
 
 const Contact = () => {
   const formRef = useRef();
@@ -49,7 +50,7 @@ const Contact = () => {
     <div className="xl:mt-12 flex xl:flex-row flex-col-reverse gap-10 overflow-hidden">
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
-        className="flex-[0.75] relative rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0c0c2e]/80 backdrop-blur-xl p-8"
+        className="flex-[0.75] relative rounded-2xl overflow-hidden border border-white/[0.06] bg-[#0c0c0d]/80 backdrop-blur-xl p-8"
       >
         {/* Corner accents */}
         <div className="absolute top-0 left-0 w-16 h-[1px] bg-gradient-to-r from-accent/60 to-transparent" />
@@ -59,11 +60,11 @@ const Contact = () => {
 
         {/* Grid overlay */}
         <div className="absolute inset-0 opacity-[0.015]" style={{
-          backgroundImage: "linear-gradient(rgba(0,212,255,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(0,212,255,0.3) 1px, transparent 1px)",
+          backgroundImage: "linear-gradient(rgba(223,230,238,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(223,230,238,0.3) 1px, transparent 1px)",
           backgroundSize: "20px 20px",
         }} />
 
-        <p className={styles.sectionSubText}>Get in touch</p>
+        <ScrambleText text="06 / Get in touch" className={styles.sectionSubText} />
         <h3 className={styles.sectionHeadText}>
           Contact<span className="text-accent">.</span>
         </h3>
@@ -103,7 +104,7 @@ const Contact = () => {
               placeholder="John Doe"
               className="bg-white/[0.03] border border-white/[0.06] py-3 px-4 rounded-lg text-white text-[14px]
                          placeholder:text-secondary/30 font-mono
-                         focus:border-accent/40 focus:shadow-[0_0_15px_rgba(0,212,255,0.08)] focus:outline-none
+                         focus:border-accent/40 focus:shadow-[0_0_15px_rgba(223,230,238,0.08)] focus:outline-none
                          transition-all duration-300"
             />
           </label>
@@ -119,7 +120,7 @@ const Contact = () => {
               placeholder="john@example.com"
               className="bg-white/[0.03] border border-white/[0.06] py-3 px-4 rounded-lg text-white text-[14px]
                          placeholder:text-secondary/30 font-mono
-                         focus:border-accent/40 focus:shadow-[0_0_15px_rgba(0,212,255,0.08)] focus:outline-none
+                         focus:border-accent/40 focus:shadow-[0_0_15px_rgba(223,230,238,0.08)] focus:outline-none
                          transition-all duration-300"
             />
           </label>
@@ -135,7 +136,7 @@ const Contact = () => {
               placeholder="What would you like to say?"
               className="bg-white/[0.03] border border-white/[0.06] py-3 px-4 rounded-lg text-white text-[14px]
                          placeholder:text-secondary/30 font-mono resize-none
-                         focus:border-accent/40 focus:shadow-[0_0_15px_rgba(0,212,255,0.08)] focus:outline-none
+                         focus:border-accent/40 focus:shadow-[0_0_15px_rgba(223,230,238,0.08)] focus:outline-none
                          transition-all duration-300"
             />
           </label>
@@ -144,7 +145,7 @@ const Contact = () => {
             type="submit"
             className="py-3 px-8 rounded-lg font-mono text-[13px] uppercase tracking-[0.15em] font-bold
                        bg-accent/10 border border-accent/30 text-accent
-                       hover:bg-accent/20 hover:border-accent/50 hover:shadow-[0_0_20px_rgba(0,212,255,0.15)]
+                       hover:bg-accent/20 hover:border-accent/50 hover:shadow-[0_0_20px_rgba(223,230,238,0.15)]
                        active:scale-95 transition-all duration-300 w-fit"
           >
             {loading ? "Sending..." : "Send Message"}
@@ -154,9 +155,18 @@ const Contact = () => {
 
       <motion.div
         variants={slideIn("right", "tween", 0.2, 1)}
-        className="xl:flex-1 xl:h-auto md:h-[550px] h-[350px]"
+        className="xl:flex-1 xl:h-auto md:h-[560px] h-[380px] relative rounded-[28px] overflow-hidden border border-white/[0.08] bg-black"
       >
-        <EarthCanvas />
+        <LiquidHero />
+        <div className="pointer-events-none absolute inset-0 flex flex-col justify-between p-7 sm:p-9">
+          <span className="font-heromono text-[10px] uppercase tracking-[0.28em] text-white/45">[ touch the liquid ]</span>
+          <div>
+            <p className="font-display font-semibold tracking-[-0.03em] text-[#F4F3F0] text-[34px] sm:text-[48px] leading-[1.02]">
+              Let's build<br />something <span className="text-white/40">real.</span>
+            </p>
+            <p className="mt-3 font-heromono text-[11px] uppercase tracking-[0.2em] text-white/45">Usually replies within a day</p>
+          </div>
+        </div>
       </motion.div>
     </div>
   );
