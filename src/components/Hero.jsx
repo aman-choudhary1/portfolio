@@ -95,7 +95,7 @@ const Subtitles = ({ time }) => {
   );
 };
 
-/* ── The coin: a tiny chrome face you tap to wake the clone ── */
+/* ── The coin: a tiny skull you tap to wake the skeleton ── */
 const FaceCoin = ({ onClick, playing }) => (
   <button
     onClick={onClick}
@@ -108,19 +108,33 @@ const FaceCoin = ({ onClick, playing }) => (
       className="absolute inset-0 rounded-full overflow-hidden border border-white/25 transition-transform duration-500 group-hover:scale-105"
       style={{
         background:
-          "radial-gradient(circle at 35% 28%, #ffffff 0%, #b9bcc4 14%, #3a3d45 42%, #0b0c0f 70%), radial-gradient(circle at 70% 80%, rgba(255,255,255,.35), transparent 40%)",
+          "radial-gradient(circle at 35% 28%, #5d616b 0%, #34373f 22%, #17191e 50%, #08090b 78%), radial-gradient(circle at 70% 80%, rgba(255,255,255,.35), transparent 40%)",
         boxShadow: "inset 0 -10px 24px rgba(0,0,0,.8), inset 0 6px 14px rgba(255,255,255,.25), 0 0 40px rgba(255,255,255,.08)",
       }}
     >
-      {/* minimal embossed face */}
-      <svg viewBox="0 0 100 100" className="absolute inset-0 w-full h-full opacity-70 mix-blend-screen">
-        <ellipse cx="50" cy="52" rx="22" ry="29" fill="none" stroke="rgba(255,255,255,.35)" strokeWidth="1.2" />
-        <ellipse cx="41" cy="46" rx="4" ry={playing ? 2.5 : 2} fill="rgba(255,255,255,.75)" />
-        <ellipse cx="59" cy="46" rx="4" ry={playing ? 2.5 : 2} fill="rgba(255,255,255,.75)" />
-        <path d="M50 48 L48 58 L52 58" fill="none" stroke="rgba(255,255,255,.4)" strokeWidth="1" />
-        <ellipse cx="50" cy="66" rx="7" ry={playing ? 3.5 : 1.2} fill="rgba(255,255,255,.55)">
-          {playing && <animate attributeName="ry" values="1;4;2;3.5;1" dur="0.5s" repeatCount="indefinite" />}
-        </ellipse>
+      {/* small engraved skull; the jaw chatters while it speaks */}
+      <svg viewBox="0 0 100 100" aria-hidden="true" className="absolute inset-0 w-full h-full">
+        <defs>
+          <linearGradient id="coin-bone" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0" stopColor="#fffdf6" />
+            <stop offset="0.55" stopColor="#cfc9bc" />
+            <stop offset="1" stopColor="#7d786e" />
+          </linearGradient>
+        </defs>
+        <g>
+          <path d="M34 62 C34 74 41 82 50 82 C59 82 66 74 66 62 L61 66 L39 66 Z" fill="url(#coin-bone)" />
+          <path d="M42 67 H58 M44.5 67 V72 M50 67 V72.5 M55.5 67 V72" stroke="#15161a" strokeWidth="1.3" fill="none" />
+          {playing && (
+            <animateTransform attributeName="transform" type="translate" values="0 0;0 5;0 1;0 4;0 0" dur="0.55s" repeatCount="indefinite" />
+          )}
+        </g>
+        <path d="M50 17 C32 17 24 29 24 42 C24 50 27 54 30 57 C32 60 35 60 37 62 L38 68 H62 L63 62 C65 60 68 60 70 57 C73 54 76 50 76 42 C76 29 68 17 50 17 Z" fill="url(#coin-bone)" />
+        <path d="M31.5 43 C33 38 43 38 45.5 42 C47 48 43 54 38 54 C33 54 30.5 49 31.5 43 Z M68.5 43 C67 38 57 38 54.5 42 C53 48 57 54 62 54 C67 54 69.5 49 68.5 43 Z M50 51 L46.5 58.5 L50 57.5 L53.5 58.5 Z" fill="#0b0c0f" />
+        <path d="M44 62.5 V68 M50 62.5 V68 M56 62.5 V68" stroke="#15161a" strokeWidth="1.3" />
+        <g fill="#cfe2ff" opacity={playing ? 0.95 : 0.4}>
+          <circle cx="38.5" cy="47" r="1.8" />
+          <circle cx="61.5" cy="47" r="1.8" />
+        </g>
       </svg>
     </span>
   </button>
@@ -226,9 +240,9 @@ const Hero = () => {
               <p className="font-heromono text-[13px] sm:text-[14px] font-semibold uppercase tracking-[0.18em] text-white">
                 {playing ? "Listening…" : "Start intro"}
               </p>
-              <p className="font-heromono text-[11px] text-white/50 mt-1">A liquid me. It talks, out loud.</p>
+              <p className="font-heromono text-[11px] text-white/50 mt-1">My bones. They talk, out loud.</p>
               <p className="hidden sm:block font-heromono text-[10px] uppercase tracking-[0.18em] text-white/30 mt-1">
-                [ Space ] or tap the face
+                [ Space ] or tap the skull
               </p>
             </div>
             <FaceCoin onClick={toggle} playing={playing} />

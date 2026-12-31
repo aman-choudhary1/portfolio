@@ -71,8 +71,7 @@ const Navbar = () => {
           <li className="ml-3">
             <a
               href={socialLinks.resume}
-              target="_blank"
-              rel="noreferrer"
+              download="Aman-Choudhary-Resume.pdf"
               className="px-4 py-2 text-[12px] font-mono uppercase tracking-[0.1em] rounded-lg
                          bg-accent/10 border border-accent/20 text-accent
                          hover:bg-accent/20 hover:border-accent/40 hover:shadow-[0_0_15px_rgba(223,230,238,0.15)]
@@ -119,6 +118,14 @@ const Navbar = () => {
               {nav.title}
             </a>
           ))}
+          <a
+            href={socialLinks.resume}
+            download="Aman-Choudhary-Resume.pdf"
+            className="text-[13px] font-mono uppercase tracking-[0.1em] py-2 px-3 rounded-lg bg-accent/10 border border-accent/20 text-accent"
+            onClick={() => setToggle(false)}
+          >
+            Resume
+          </a>
         </div>
       </div>
     </nav>

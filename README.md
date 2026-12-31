@@ -7,7 +7,7 @@
 **An interactive 3D developer portfolio with a liquid-chrome hero that talks.**
 
 [![Live demo](https://img.shields.io/badge/Live_demo-Visit_site-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://portfolio-nine-green-62.vercel.app)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://linkedin.com/in/aman-choudhary1)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/aman-choudhary-13b79b16a)
 
 ![React](https://img.shields.io/badge/React_18-20232A?logo=react&logoColor=61DAFB)
 ![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)
@@ -24,7 +24,7 @@ I'm Aman, a full stack developer working with Node.js, React and PostgreSQL. I c
 ## Highlights
 
 - **Liquid-chrome hero:** a raw WebGL shader over a CPU fluid simulation. Move the pointer to part the liquid.
-- **Talking 3D skeleton:** press <kbd>Space</kbd> or tap the face. An anatomical skeleton forms out of the liquid and speaks the intro, with its jaw driven by the audio, its head following your pointer, and synced subtitles.
+- **Talking 3D skeleton:** press <kbd>Space</kbd> or tap the skull. An anatomical skeleton forms out of the liquid and speaks the intro, with its jaw driven by the audio, its head following your pointer, and synced subtitles.
 - **Scroll-driven 3D computer:** a model that glides between sections as you scroll.
 - **Command palette:** press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>K</kbd> to jump anywhere.
 - **Built-in terminal:** scroll past the hero, open it and type `help`.
@@ -100,4 +100,4 @@ The other two are licensed under [CC BY 4.0](http://creativecommons.org/licenses
 
 ## Contact
 
-Open to work and collaboration. Reach me on [LinkedIn](https://linkedin.com/in/aman-choudhary1) or [GitHub](https://github.com/aman-choudhary1).
+Open to work and collaboration. Reach me on [LinkedIn](https://www.linkedin.com/in/aman-choudhary-13b79b16a) or [GitHub](https://github.com/aman-choudhary1).

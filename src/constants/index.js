@@ -112,7 +112,7 @@ const experiences = [
 
 const education = [
   {
-    degree: "B.Tech, Computer Science & Engineering",
+    degree: "B.Tech, Computer Science & Engineering (Lateral Entry)",
     institution: "Bhilai Institute of Technology, Durg",
     period: "2020 - 2023",
     score: "CGPA: 8.3",
@@ -211,7 +211,7 @@ const projects = [
       { name: "Node.js", color: "green-text-gradient" },
     ],
     image: ecommerceCover,
-    source_code_link: "https://github.com/aman-choudhary1",
+    source_code_link: "https://github.com/aman-choudhary1/mern-ecommerce",
   },
   {
     name: "VMeet - Virtual Meeting Platform",
@@ -241,7 +241,8 @@ const stats = [
 
 const socialLinks = {
   github: "https://github.com/aman-choudhary1",
-  linkedin: "https://linkedin.com/in/aman-choudhary1",
+  linkedin: "https://www.linkedin.com/in/aman-choudhary-13b79b16a",
+  resume: "/Aman-Choudhary-Resume.pdf",
   email: "aman.choudhary7722@gmail.com",
   phone: "7000081495",
 };

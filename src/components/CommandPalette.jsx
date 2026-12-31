@@ -15,6 +15,7 @@ const CommandPalette = () => {
     return [
       { label: "Go to top", hint: "Home", run: () => window.scrollTo({ top: 0, behavior: "smooth" }) },
       ...navLinks.map((l) => ({ label: `Go to ${l.title}`, hint: "Section", run: go(l.id) })),
+      { label: "Open resume", hint: "PDF", run: () => window.open(socialLinks.resume, "_blank") },
       { label: "Open GitHub", hint: "Link", run: () => window.open(socialLinks.github, "_blank") },
       { label: "Open LinkedIn", hint: "Link", run: () => window.open(socialLinks.linkedin, "_blank") },
       { label: "Send an email", hint: "Link", run: () => (window.location.href = `mailto:${socialLinks.email}`) },
