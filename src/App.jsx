@@ -12,7 +12,7 @@ import {
   Footer,
 } from './components';
 import FuturisticCursor from './components/FuturisticCursor';
-import GlobalSceneCanvas from './components/canvas/GlobalScene';
+import LazyGlobalScene from './components/canvas/LazyGlobalScene';
 import Highlights from './components/Highlights';
 import Statement from './components/Statement';
 import WordTunnel from './components/WordTunnel';
@@ -37,7 +37,7 @@ const App = () => {
         <div className="grain" aria-hidden="true" />
 
         {/* Scroll-driven 3D computer */}
-        <GlobalSceneCanvas />
+        <LazyGlobalScene />
 
         <Preloader />
         <CommandPalette />

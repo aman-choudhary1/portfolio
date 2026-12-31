@@ -90,7 +90,13 @@ const DistortImage = ({ src, alt = "", className = "", shiftRef }) => {
       gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
     };
-    img.src = src;
+    /* fetch covers only when their section is getting close */
+    const near = new IntersectionObserver(([en]) => {
+      if (!en.isIntersecting) return;
+      img.src = src;
+      near.disconnect();
+    }, { rootMargin: "1000px 0px" });
+    near.observe(wrap.current.closest("section") || wrap.current);
 
     const size = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
@@ -137,7 +143,7 @@ const DistortImage = ({ src, alt = "", className = "", shiftRef }) => {
     };
     loop();
     return () => {
-      cancelAnimationFrame(raf); io.disconnect(); ro.disconnect();
+      cancelAnimationFrame(raf); io.disconnect(); near.disconnect(); ro.disconnect();
       el.removeEventListener("pointermove", onMove);
       el.removeEventListener("pointerenter", enter);
       el.removeEventListener("pointerleave", leave);
@@ -147,7 +153,7 @@ const DistortImage = ({ src, alt = "", className = "", shiftRef }) => {
 
   return (
     <div ref={wrap} className={`${className.split(" ").includes("absolute") ? "" : "relative"} overflow-hidden ${className}`}>
-      <img ref={fallback} src={src} alt={alt} className="absolute inset-0 w-full h-full object-cover transition-opacity" />
+      <img ref={fallback} loading="lazy" src={src} alt={alt} className="absolute inset-0 w-full h-full object-cover transition-opacity" />
       <canvas ref={canvas} className="absolute inset-0 w-full h-full" aria-label={alt} role="img" />
     </div>
   );

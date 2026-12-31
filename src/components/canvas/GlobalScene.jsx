@@ -53,7 +53,7 @@ const keyframes = [
    SCROLL-DRIVEN COMPUTER — desktop_pc GLTF + holographic effects
    ═══════════════════════════════════════════════════════════════ */
 const ScrollComputer = () => {
-  const { scene } = useGLTF("./desktop_pc/scene.gltf");
+  const { scene } = useGLTF("./desktop_pc/scene.optimized.glb");
   const groupRef = useRef();
   const ring1Ref = useRef();
   const ring2Ref = useRef();

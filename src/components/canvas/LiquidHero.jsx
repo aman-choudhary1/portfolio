@@ -188,7 +188,8 @@ const makeTex = (gl) => {
   return t;
 };
 
-const LiquidHero = ({ riseRef, ampRef, className = "" }) => {
+/* standInRef: when true, something else is doing the talking, so the liquid keeps its own face down */
+const LiquidHero = ({ riseRef, ampRef, standInRef, className = "" }) => {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -290,7 +291,7 @@ const LiquidHero = ({ riseRef, ampRef, className = "" }) => {
 
       /* dev-only: window.__liquidForce = true holds the face up (for testing without audio) */
       const forced = import.meta.env.DEV && window.__liquidForce;
-      const riseT = forced ? 1 : riseRef?.current ?? 0;
+      const riseT = forced ? 1 : standInRef?.current ? 0 : riseRef?.current ?? 0;
       const ampT = forced ? 0.5 + 0.5 * Math.sin(t * 9) : ampRef?.current ?? 0;
       st.rise += (riseT - st.rise) * 0.03;
       st.amp += (ampT - st.amp) * 0.35;
@@ -339,7 +340,7 @@ const LiquidHero = ({ riseRef, ampRef, className = "" }) => {
       document.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onLeave);
     };
-  }, [riseRef, ampRef]);
+  }, [riseRef, ampRef, standInRef]);
 
   return <canvas ref={canvasRef} className={`block w-full h-full ${className}`} />;
 };

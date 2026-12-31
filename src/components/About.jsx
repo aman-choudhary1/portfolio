@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 
 import { styles } from "../styles";
-import { services, socialLinks } from "../constants";
+import { services, socialLinks, yearsExperience } from "../constants";
 import { SectionWrapper } from "../hoc";
 import { fadeIn } from "../utils/motion";
 import { ScrambleText, RevealLines, HoloCard } from "./ui";
@@ -37,7 +37,7 @@ const IdCard = () => {
         <div className="mt-6 grid grid-cols-2 gap-y-3 font-heromono text-[10px] uppercase tracking-[0.18em]">
           <span className="text-white/40">Base</span><span className="text-white/80 text-right">Bhilai, IN</span>
           <span className="text-white/40">Local time</span><span className="text-white/80 text-right tabular-nums">{time}</span>
-          <span className="text-white/40">Experience</span><span className="text-white/80 text-right">1.8+ yrs</span>
+          <span className="text-white/40">Experience</span><span className="text-white/80 text-right">{yearsExperience} yrs</span>
           <span className="text-white/40">Status</span><span className="text-emerald-300/90 text-right">Open to work</span>
         </div>
 
@@ -63,7 +63,7 @@ const About = () => (
           lineClass={styles.sectionHeadText}
         />
         <motion.p variants={fadeIn("", "", 0.2, 1)} className="mt-8 text-white/60 text-[16px] sm:text-[17px] max-w-[600px] leading-[30px]">
-          Full stack developer with 1.8+ years building scalable systems in Node.js, Express, React and PostgreSQL.
+          Full stack developer with {yearsExperience} years building scalable systems in Node.js, Express, React and PostgreSQL.
           At IIT Bhilai I build government platforms used across the state: APIs, dashboards, and the
           databases underneath them. Lately I&apos;m going deep on NLP and generative AI.
         </motion.p>

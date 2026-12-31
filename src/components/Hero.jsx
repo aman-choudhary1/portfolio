@@ -1,9 +1,13 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 
 import { socialLinks } from "../constants";
 import { INTRO_WORDS } from "../constants/introWords";
 import LiquidHero from "./canvas/LiquidHero";
+
+/* three.js and the skeleton load after the hero is up; if they fail, the liquid face speaks instead */
+const SkeletonIntro = lazy(() => import("./canvas/SkeletonIntro").catch(() => ({ default: () => null })));
+const SKELETON_AFTER_MS = 2500;
 
 const AUDIO_SRC = "/audio/intro.mp3";
 
@@ -125,7 +129,9 @@ const FaceCoin = ({ onClick, playing }) => (
 const Hero = () => {
   const riseRef = useRef(0);
   const ampRef = useRef(0);
+  const skeletonReady = useRef(false);
   const sectionRef = useRef(null);
+  const [loadSkeleton, setLoadSkeleton] = useState(false);
   const { playing, time, play, stop } = useIntroAudio(ampRef);
 
   const toggle = useCallback(() => {
@@ -133,9 +139,15 @@ const Hero = () => {
     else play().catch(() => {});
   }, [playing, play, stop]);
 
-  /* the face rises while speaking and sinks back afterwards */
+  useEffect(() => {
+    const id = setTimeout(() => setLoadSkeleton(true), SKELETON_AFTER_MS);
+    return () => clearTimeout(id);
+  }, []);
+
+  /* the skeleton rises while speaking and sinks back afterwards */
   useEffect(() => {
     riseRef.current = playing ? 1 : 0;
+    if (playing) setLoadSkeleton(true);
   }, [playing]);
 
   /* [ SPACE ] wakes the face while the hero is on screen */
@@ -157,7 +169,12 @@ const Hero = () => {
     <section ref={sectionRef} className="relative w-full h-[100svh] min-h-[620px] overflow-hidden bg-black">
       {/* liquid pool */}
       <div className="absolute inset-0">
-        <LiquidHero riseRef={riseRef} ampRef={ampRef} />
+        <LiquidHero riseRef={riseRef} ampRef={ampRef} standInRef={skeletonReady} />
+        {loadSkeleton && (
+          <Suspense fallback={null}>
+            <SkeletonIntro riseRef={riseRef} ampRef={ampRef} readyRef={skeletonReady} />
+          </Suspense>
+        )}
       </div>
 
       {/* top-left status */}

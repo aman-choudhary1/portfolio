@@ -227,8 +227,13 @@ const projects = [
   },
 ];
 
+/* Years since joining IIT Bhilai (May 2024), rounded down to the nearest half */
+const CAREER_START = new Date(2024, 4, 1);
+const yearsSinceStart = (Date.now() - CAREER_START) / (365.25 * 24 * 60 * 60 * 1000);
+const yearsExperience = `${Math.floor(yearsSinceStart * 2) / 2}+`;
+
 const stats = [
-  { value: "1.8+", label: "Years Experience" },
+  { value: yearsExperience, label: "Years Experience" },
   { value: "50K+", label: "Users Served" },
   { value: "5+", label: "Projects Built" },
   { value: "2Cr+", label: "Books Tracked" },
@@ -241,4 +246,4 @@ const socialLinks = {
   phone: "7000081495",
 };
 
-export { services, technologies, experiences, education, certifications, projects, stats, socialLinks };
+export { services, technologies, experiences, education, certifications, projects, stats, yearsExperience, socialLinks };

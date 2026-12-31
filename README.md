@@ -24,7 +24,7 @@ I'm Aman, a full stack developer working with Node.js, React and PostgreSQL. I c
 ## Highlights
 
 - **Liquid-chrome hero:** a raw WebGL shader over a CPU fluid simulation. Move the pointer to part the liquid.
-- **Spoken intro:** press <kbd>Space</kbd> or tap the face to hear it, with synced subtitles.
+- **Talking 3D skeleton:** press <kbd>Space</kbd> or tap the face. An anatomical skeleton forms out of the liquid and speaks the intro, with its jaw driven by the audio, its head following your pointer, and synced subtitles.
 - **Scroll-driven 3D computer:** a model that glides between sections as you scroll.
 - **Command palette:** press <kbd>Ctrl</kbd>/<kbd>Cmd</kbd> + <kbd>K</kbd> to jump anywhere.
 - **Built-in terminal:** scroll past the hero, open it and type `help`.
@@ -89,7 +89,11 @@ To change the site's content, edit [`src/constants/index.js`](src/constants/inde
 
 ## Credits
 
-3D models, both licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/):
+3D models:
+
+- Skeleton: [Écorché](https://github.com/Charleeh/ecorche), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Based on BodyParts3D, © The Database Center for Life Science, CC BY 4.0, and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0. [Changes made](public/skeleton/license.txt); the modified model is shared under the same licence.
+
+The other two are licensed under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/). The desktop PC is served as a compressed version of the original.
 
 - ["Gaming Desktop PC"](https://sketchfab.com/3d-models/gaming-desktop-pc-d1d8282c9916438091f11aeb28787b66) by [Yolala1232](https://sketchfab.com/Yolala1232)
 - ["Stylized planet"](https://sketchfab.com/3d-models/stylized-planet-789725db86f547fc9163b00f302c3e70) by [cmzw](https://sketchfab.com/cmzw)

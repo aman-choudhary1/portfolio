@@ -1,0 +1,12 @@
+Model: skeleton.glb (skull, jaw, neck, rib cage and shoulders)
+
+Écorché (https://github.com/Charleeh/ecorche), CC BY-SA 4.0.
+Based on BodyParts3D, (c) The Database Center for Life Science, CC BY 4.0,
+and Z-Anatomy by Gauthier Kervyn, CC BY-SA 4.0.
+
+Changes from the original: only the upper skeleton was kept, the bones were merged into
+movable groups (skull, jaw, neck vertebrae, torso), the torso was simplified, and the file
+was compressed.
+
+This modified model is shared under the same licence, CC BY-SA 4.0:
+https://creativecommons.org/licenses/by-sa/4.0/

@@ -1,4 +1,3 @@
-import { EarthCanvas, BallCanvas, HeroSceneCanvas, StarsCanvas, NeuralNetworkCanvas, GlobalSceneCanvas } from './canvas';
 import Hero from './Hero';
 import Navbar from './Navbar';
 import About from './About';
@@ -21,10 +20,4 @@ export {
   Contact,
   Footer,
   FuturisticCursor,
-  EarthCanvas,
-  BallCanvas,
-  HeroSceneCanvas,
-  StarsCanvas,
-  NeuralNetworkCanvas,
-  GlobalSceneCanvas,
 }
