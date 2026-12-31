@@ -20,6 +20,12 @@ import tailwind from "./tech/tailwind.png";
 import threejs from "./tech/threejs.svg";
 
 import vmeet from "./vmeet.png";
+import auctionlens from "./auctionlens.jpg";
+import shikshaDrishti from "./shiksha-drishti.jpg";
+import shikshaAbhyas from "./shiksha-abhyas.jpg";
+import levelupOs from "./levelup-os.jpg";
+import vmeetCover from "./vmeet-cover.jpg";
+import ecommerceCover from "./ecommerce-cover.jpg";
 
 export {
   logo,
@@ -42,4 +48,10 @@ export {
   tailwind,
   threejs,
   vmeet,
+  auctionlens,
+  shikshaDrishti,
+  shikshaAbhyas,
+  levelupOs,
+  vmeetCover,
+  ecommerceCover,
 };

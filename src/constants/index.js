@@ -13,6 +13,12 @@ import {
   java,
   next,
   vmeet,
+  auctionlens,
+  shikshaDrishti,
+  shikshaAbhyas,
+  levelupOs,
+  vmeetCover,
+  ecommerceCover,
   tailwind,
   threejs,
 } from "../assets";
@@ -136,6 +142,65 @@ const certifications = [
 
 const projects = [
   {
+    name: "AuctionLens",
+    description:
+      "One search for every government tender, GeM bid and auction in India. Reads public notices from 38 official portals (GeM, CPPP, Defence, MSTC and 33 state e-procurement sites) and de-duplicates 1.3 lakh+ notices, with filters by buyer, state and value, live deadline countdowns, keyword alerts, market insights and an admin console. three.js powers a 3D pulse map of India.",
+    tags: [
+      { name: "React.js", color: "blue-text-gradient" },
+      { name: "TypeScript", color: "blue-text-gradient" },
+      { name: "Node.js", color: "green-text-gradient" },
+      { name: "PostgreSQL", color: "orange-text-gradient" },
+      { name: "Prisma", color: "green-text-gradient" },
+      { name: "Three.js", color: "pink-text-gradient" },
+    ],
+    image: auctionlens,
+    source_code_link: "https://github.com/aman-choudhary1/Gem-lance",
+  },
+  {
+    name: "Shiksha Drishti",
+    description:
+      "Education intelligence platform for Samagra Shiksha Chhattisgarh. Assessments, report cards and learning outcomes for every school in the state, from the state office down to the classroom. Role-based dashboards for state, district, block, cluster, principal and teacher, a 3D district performance heatmap, question bank authoring and Excel report exports.",
+    tags: [
+      { name: "React.js", color: "blue-text-gradient" },
+      { name: "Material UI", color: "blue-text-gradient" },
+      { name: "Node.js", color: "green-text-gradient" },
+      { name: "PostgreSQL", color: "orange-text-gradient" },
+      { name: "Redis", color: "pink-text-gradient" },
+      { name: "Three.js", color: "pink-text-gradient" },
+    ],
+    image: shikshaDrishti,
+    source_code_link: "https://github.com/aman-choudhary1/Shiksha-Drishti",
+  },
+  {
+    name: "Shiksha Abhyas",
+    description:
+      "TET practice platform built with Samagra Shiksha and SCERT Chhattisgarh. Separate portals for admins, teachers, students and parents: bulk Excel question import, a bilingual (Hindi + English) question bank, timed MCQ tests with automatic grading and explanations, study materials, notices and activity reports.",
+    tags: [
+      { name: "React.js", color: "blue-text-gradient" },
+      { name: "Node.js", color: "green-text-gradient" },
+      { name: "Express.js", color: "orange-text-gradient" },
+      { name: "PostgreSQL", color: "orange-text-gradient" },
+      { name: "JWT", color: "pink-text-gradient" },
+    ],
+    image: shikshaAbhyas,
+    source_code_link: "https://github.com/aman-choudhary1/Shiksha-Abhyas",
+  },
+  {
+    name: "LevelUp OS",
+    description:
+      "A personal operating system for exam preparation, learning and job search. A 60-day exam plan with mocks, roadmaps for DSA, system design and AI, focus sessions, habits and spaced revision, a one-click day planner, a job-application pipeline and analytics computed only from real records.",
+    tags: [
+      { name: "React.js", color: "blue-text-gradient" },
+      { name: "TypeScript", color: "blue-text-gradient" },
+      { name: "Redux", color: "pink-text-gradient" },
+      { name: "Node.js", color: "green-text-gradient" },
+      { name: "Prisma", color: "green-text-gradient" },
+      { name: "PostgreSQL", color: "orange-text-gradient" },
+    ],
+    image: levelupOs,
+    source_code_link: "https://github.com/aman-choudhary1/levelupOS",
+  },
+  {
     name: "Full Stack E-Commerce Platform",
     description:
       "A complete e-commerce application with admin dashboard built using the MERN stack. Features include REST APIs, product management, user authentication, shopping cart, order tracking, and a comprehensive admin panel for managing products, orders, and users.",
@@ -145,7 +210,7 @@ const projects = [
       { name: "React.js", color: "blue-text-gradient" },
       { name: "Node.js", color: "green-text-gradient" },
     ],
-    image: vmeet,
+    image: ecommerceCover,
     source_code_link: "https://github.com/aman-choudhary1",
   },
   {
@@ -157,7 +222,7 @@ const projects = [
       { name: "Firebase", color: "orange-text-gradient" },
       { name: "WebRTC", color: "pink-text-gradient" },
     ],
-    image: vmeet,
+    image: vmeetCover,
     source_code_link: "https://github.com/aman-choudhary1/vmeet",
   },
 ];
