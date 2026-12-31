@@ -70,7 +70,7 @@ Then open <http://localhost:5173>.
 
 ### Contact form
 
-The form uses [EmailJS](https://www.emailjs.com). The IDs in [`Contact.jsx`](src/components/Contact.jsx) are placeholders, so replace the service ID, template ID and public key with your own before using it.
+The form uses [EmailJS](https://www.emailjs.com). Copy `.env.example` to `.env.local` and fill in the service ID, template ID and public key; add the same three variables in Vercel for the live site. Until they are set, the form opens the visitor's mail app with the message filled in.
 
 ## Project structure
 

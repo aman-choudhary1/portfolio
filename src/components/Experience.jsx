@@ -46,7 +46,9 @@ const Role = ({ exp }) => {
               <motion.div
                 key={kp.name}
                 variants={fadeIn("up", "spring", 0.15 * i, 0.8)}
-                className="spot-card relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6"
+                className={`spot-card relative overflow-hidden rounded-2xl border border-white/[0.08] bg-white/[0.03] p-6 ${
+                  i === 0 && exp.keyProjects.length % 2 === 1 ? "sm:col-span-2" : ""
+                }`}
                 onMouseMove={(e) => {
                   const r = e.currentTarget.getBoundingClientRect();
                   e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);

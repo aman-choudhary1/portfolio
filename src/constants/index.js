@@ -99,6 +99,10 @@ const experiences = [
     ],
     keyProjects: [
       {
+        name: "Teacher Attendance System",
+        description: "Worked in the team behind the statewide attendance system for 170,000 teachers. Built its overview dashboard with state-to-school drill-down, a TV kiosk mode for headquarters, ghost-teacher analysis that flags accounts with no attendance, and Excel and CSV reports.",
+      },
+      {
         name: "Vidya Samiksha Kendra (VSK)",
         description: "Developed dashboards for statewide school performance tracking, enabling real-time analytics and monitoring of 50,000+ schools.",
       },

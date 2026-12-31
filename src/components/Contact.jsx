@@ -9,6 +9,14 @@ import { slideIn, fadeIn } from "../utils/motion";
 import { socialLinks } from "../constants";
 import { ScrambleText } from "./ui";
 
+/* EmailJS settings come from .env.local or the Vercel project (see .env.example) */
+const EMAILJS = {
+  service: import.meta.env.VITE_EMAILJS_SERVICE_ID,
+  template: import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+  publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY,
+};
+const emailjsReady = Boolean(EMAILJS.service && EMAILJS.template && EMAILJS.publicKey);
+
 const Contact = () => {
   const formRef = useRef();
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -21,11 +29,20 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+
+    // Without EmailJS keys, open the visitor's mail app with the message filled in
+    if (!emailjsReady) {
+      const subject = encodeURIComponent(`Portfolio message from ${form.name}`);
+      const body = encodeURIComponent(`${form.message}\n\n${form.name}\n${form.email}`);
+      window.location.href = `mailto:${socialLinks.email}?subject=${subject}&body=${body}`;
+      return;
+    }
+
     setLoading(true);
     emailjs
       .send(
-        "service_xxxxx",
-        "template_xxxxx",
+        EMAILJS.service,
+        EMAILJS.template,
         {
           from_name: form.name,
           to_name: "Aman",
@@ -33,7 +50,7 @@ const Contact = () => {
           to_email: socialLinks.email,
           message: form.message,
         },
-        "xxxxx"
+        EMAILJS.publicKey
       )
       .then(() => {
         setLoading(false);
@@ -42,7 +59,7 @@ const Contact = () => {
       })
       .catch(() => {
         setLoading(false);
-        alert("Something went wrong. Please try again.");
+        alert(`Message could not be sent. Please email me at ${socialLinks.email}`);
       });
   };
 
@@ -98,6 +115,8 @@ const Contact = () => {
             </span>
             <input
               type="text"
+              required
+              autoComplete="name"
               name="name"
               value={form.name}
               onChange={handleChange}
@@ -114,6 +133,8 @@ const Contact = () => {
             </span>
             <input
               type="email"
+              required
+              autoComplete="email"
               name="email"
               value={form.email}
               onChange={handleChange}
@@ -130,6 +151,7 @@ const Contact = () => {
             </span>
             <textarea
               rows={5}
+              required
               name="message"
               value={form.message}
               onChange={handleChange}
@@ -143,6 +165,7 @@ const Contact = () => {
 
           <button
             type="submit"
+            disabled={loading}
             className="py-3 px-8 rounded-lg font-mono text-[13px] uppercase tracking-[0.15em] font-bold
                        bg-accent/10 border border-accent/30 text-accent
                        hover:bg-accent/20 hover:border-accent/50 hover:shadow-[0_0_20px_rgba(223,230,238,0.15)]
