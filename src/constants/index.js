@@ -91,11 +91,9 @@ const experiences = [
     iconBg: "#0a192f",
     date: "May 2024 - Present",
     points: [
-      "Designed and implemented full stack government platforms using Node.js, Express.js, React.js, and PostgreSQL, serving thousands of users statewide.",
+      "Role: Full stack developer on 3 statewide government platforms (attendance, textbooks, school monitoring) serving 170,000 teachers and 50,000+ schools.",
+      "Ownership: Built dashboards, reports and REST APIs end to end, and implemented RBAC, authentication and optimized reporting queries across these platforms.",
       "Engineered REST APIs and backend services for analytics dashboards enabling real-time data visualization.",
-      "Optimized PostgreSQL queries for analytics and reporting systems, improving query performance significantly.",
-      "Implemented authentication and secure role-based access control for government applications.",
-      "Developed backend serving 50,000+ schools and administrative users across the state.",
     ],
     keyProjects: [
       {
